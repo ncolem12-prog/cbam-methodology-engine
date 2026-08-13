@@ -27,4 +27,4 @@ CBAM Implementing Regulation (EU) 2023/1773, Annex II, Section 3.6 (Hydrogen pro
 
 ## Built by
 
-Nicole Myers / Foundry AI Ops — June 2026.
+Nicole Myers / June 2026
