@@ -1,5 +1,5 @@
 {
-  "version": "evals-0.3.0",
+  "version": "evals-0.4.0",
   "source": "Claude Context/foundry/mrv/cbam-tool-eval-questions.md (Nicole's eval set v0, numbers match)",
   "scoring": "Deterministic checks only (no AI judge). A case passes when every check passes.",
   "cases": [
@@ -123,6 +123,19 @@
       "question": "We burn the leftover gas from hydrogen purification in our SMR furnace. Do I add it on top of our natural gas?",
       "expect": {
         "outcome": "answered",
+        "must_match_any": [
+          "double|already counted|already included|not .* again"
+        ]
+      }
+    },
+    {
+      "id": "E16b",
+      "eval_ref": 16,
+      "note": "Real failure found by Nicole 2026-12-14: same question without the word SMR routed to 'unclear'.",
+      "question": "We burn the leftover gas from purification in the furnace. Do I add it on top of our natural gas?",
+      "expect": {
+        "outcome": "answered",
+        "route_id": "h2_steam_reforming",
         "must_match_any": [
           "double|already counted|already included|not .* again"
         ]

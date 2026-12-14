@@ -25,10 +25,12 @@ export default function Home() {
   const [trace, setTrace] = useState<Trace | null>(null);
   const [cites, setCites] = useState<Citation[]>([]);
 
-  async function submit() {
+  async function submit(text?: string) {
+    const question = text ?? q;
+    if (text) setQ(text);
     setBusy(true); setErr(null); setTrace(null); setCites([]);
     try {
-      const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) });
+      const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Request failed");
       setTrace(j.trace); setCites(j.citations);
@@ -67,7 +69,7 @@ export default function Home() {
         <p className="sub" style={{ margin: "6px 0 0", fontSize: ".85rem" }}>
           Do not enter confidential plant data. Your question is sent to an AI model to be answered and is not stored by this site unless you choose to send feedback. <a href="/privacy">Privacy</a>
         </p>
-        <button onClick={submit} disabled={busy || q.trim().length < 3}>{busy ? "Checking the rules..." : "Ask"}</button>
+        <button onClick={() => submit()} disabled={busy || q.trim().length < 3}>{busy ? "Checking the rules..." : "Ask"}</button>
       </div>
 
       {err && <div className="card fail">{err}</div>}
@@ -76,6 +78,18 @@ export default function Home() {
         <div className="card">
           {trace.mode === "mock" && <p className="fail"><strong>MOCK MODE</strong>: no AI model connected. For development only.</p>}
           <div className="answer">{trace.shown_to_user}</div>
+
+          {trace.outcome === "clarify" && (
+            <div style={{ marginTop: 10 }}>
+              <p className="sub" style={{ margin: "0 0 6px" }}>Pick your process and we will ask again:</p>
+              {catalogJson.routes.map((r) => (
+                <button key={r.id} style={{ marginRight: 8, background: r.status === "live" ? "var(--accent)" : "#6b7280" }}
+                  onClick={() => submit(`Production route: ${r.label}. ${trace.input}`)}>
+                  {r.label}{r.status === "live" ? "" : ` (${STATUS_LABEL[r.status]})`}
+                </button>
+              ))}
+            </div>
+          )}
 
           {cites.length > 0 && (
             <>

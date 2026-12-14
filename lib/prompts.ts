@@ -2,7 +2,7 @@
 // because the version is written into every trace and eval result.
 import { catalog } from "./cards";
 
-export const CLASSIFY_VERSION = "classify-1.1.0";
+export const CLASSIFY_VERSION = "classify-1.2.0";
 export const COMPOSE_VERSION = "compose-1.1.0";
 
 export function classifySystem(): string {
@@ -16,7 +16,8 @@ ${routes}
 Rules:
 - Pick route_id from the known routes when the question names or clearly describes the production process.
   Steam methane reforming, SMR, autothermal reforming, reformer, partial oxidation of hydrocarbons -> h2_steam_reforming.
-- If the good or route cannot be determined and it matters for the answer, use route_id "unclear" and write one short clarifying question.
+- Infer the route from strong process signals even when the process is not named. These mean h2_steam_reforming: a reformer or reformer furnace; leftover, tail, purge or off-gas from hydrogen purification (PSA) burned in a furnace; natural gas feed or feedstock for hydrogen; shift conversion; syngas from natural gas. Say in reason which signal you used.
+- Only if no such signal exists and the route matters for the answer, use route_id "unclear" and write one short clarifying question.
 - If the question is about another CBAM good (iron and steel, aluminium, cement, electricity, or fertilisers other than ammonia such as urea or nitric acid), use good "other_cbam_good" and route_id "other_cbam_good".
 - If the question is not about CBAM at all, use route_id "out_of_scope".
 - streams_mentioned: list stream ids the user mentions, from: natural_gas_fuel, natural_gas_feedstock, purification_offgas, steam_boiler, grid_electricity, heat_export, electricity_generated, captured_co2. Use [] if none.
