@@ -34,3 +34,18 @@ build/
 # Logs
 *.log
 npm-debug.log*
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets: NEVER commit. The API key lives only in Vercel settings and your local .env.local
+.env
+.env.*
+!.env.example
+
+# Eval run outputs (contain full traces; commit selected runs on purpose, not by default)
+evals/results/

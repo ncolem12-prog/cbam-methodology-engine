@@ -1,30 +1,34 @@
-# CBAM Methodology Engine
+# CBAM Ready (cbamready.tech)
 
-Eval-first prototype for an AI product that classifies hydrogen production descriptions into the correct EU CBAM regulatory route.
+Ask how the EU Carbon Border Adjustment Mechanism (CBAM) counts embedded emissions for hydrogen and ammonia. Answers come only from approved rule cards built from Commission Implementing Regulation (EU) 2025/2547 and Commission guidance. Every answer is cited, and a trace panel shows how it was built: what you asked, which route it was sent to and why, which rule card was used, which automatic checks ran, and every version involved.
 
-## What this is
+**What it is not:** a calculator, legal advice, or a compliance platform. The AI does no math.
 
-The CBAM (Carbon Border Adjustment Mechanism) Implementing Regulation requires importers of hydrogen into the EU to report embedded emissions using the calculation methodology specific to their production route. There are three defined routes for hydrogen, each with a different equation and different emissions allocation logic.
+## Status (v0.1.0, December 2026)
+| Route | Section of 2025/2547 | Status |
+|---|---|---|
+| Hydrogen: steam reforming / partial oxidation | Annex I 3.6.2.1 | Live |
+| Hydrogen: steam cracking | Annex I 3.6.2.2 | Card in review |
+| Hydrogen: water electrolysis | Annex I 3.1 + 3.6.1 | Card in review |
+| Ammonia: Haber-Bosch (reforming / gasification) | Annex I 3.7.2.1 / 3.7.2.2 | Coming |
+| Hydrogen: chlor-alkali electrolysis | Annex I 3.1 + 3.6.1 | Not in v1 |
 
-A producer who selects the wrong route — even unintentionally — reports incorrect embedded emissions, faces audit and penalty exposure, and risks shipments being blocked at EU customs.
+## How it works (one paragraph)
+The model is called twice per question: once to classify the question into a known route (it cannot invent a route; it picks from a fixed list), and once to write a short answer using only the approved rule card for that route, with a citation for every claim. Four automatic checks run in code on every answer: every number must appear in the card, every citation must point to a real card field, known wrong equation pairings are blocked, and what the answer says is inside or outside the boundary must match the card. If any check fails, the answer is not shown. Nothing is stored server-side. Details: [docs/02-architecture.md](docs/02-architecture.md).
 
-The Methodology Engine takes a plain-language description from a producer ("we make green hydrogen via water electrolysis using solar electricity") and returns the correct CBAM classification with citation, equation reference, and certification check requirements.
+## Run it locally
+```bash
+npm install
+cp .env.example .env.local   # then put your key in .env.local (never commit it)
+npm run dev                  # http://localhost:3000 (without a key it runs in labelled MOCK mode)
+npm test                     # unit + integration tests (no key needed)
+npm run evals                # eval set against the live model (needs the key)
+```
 
-## Contents
+## Documentation
+Start at [docs/README.md](docs/README.md): PRD, architecture and decision records, data model, test plan, runbook, security and privacy, and the tech-debt register (every shortcut taken for the December 15 deadline).
 
-- **`cbam_eval_001_methodology_matching.md`** — eval test case for the primary failure mode: route conflation between Electrolysis of Water (Section 3.6.2.2) and Chlor-Alkali Electrolysis (Section 3.6.2.3). Both route names contain the word "electrolysis," which is the source of the conflation risk.
-- **`cbam_methodology_engine_demo.html`** — working prototype demonstrating the classification UX. Keyword-based routing logic, no live LLM call. Built to validate the product experience before model integration.
+## Earlier work
+The July 2026 keyword-routing demo and its eval spec were built on the transitional rules (Regulation (EU) 2023/1773), which no longer apply to goods imported from 2026. They are kept in [legacy/](legacy/) for history only.
 
-## Design intent
-
-- **Eval-first development.** The test case was written before the prototype, defining what success looks like at the classification step.
-- **Honest ambiguity handling.** When user input lacks enough signal to disambiguate routes, the system asks for clarification rather than guessing. Trust in regulated workflows is earned through asking, not guessing.
-- **Structured output.** All classifications return JSON with required fields (route, primary product, equation, citation, certification check), enabling downstream programmatic validation.
-
-## Source regulation
-
-CBAM Implementing Regulation (EU) 2023/1773, Annex II, Section 3.6 (Hydrogen production routes).
-
-## Built by
-
-Nicole Myers / June 2026
+© 2026 NM Systems LLC (Foundry AI Ops). All rights reserved. Not legal advice.

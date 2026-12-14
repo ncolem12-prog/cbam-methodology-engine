@@ -89,7 +89,7 @@ Plain English: check that the model selected the Electrolysis of Water route, id
 
 ## Deterministic Guardrails
 
-Automatic backstops that fire regardless of model output:
+Automatic backstops designed to fire regardless of model output. These are NOT IMPLEMENTED in the v1 demo; they are documented here as design intent.
 
 - **Schema validation:** output must include all required fields
 - **Enum validation:** `production_route` must be one of `{3.6.2.1, 3.6.2.2, 3.6.2.3}`

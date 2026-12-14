@@ -1,0 +1,192 @@
+{
+  "version": "evals-0.3.0",
+  "source": "Claude Context/foundry/mrv/cbam-tool-eval-questions.md (Nicole's eval set v0, numbers match)",
+  "scoring": "Deterministic checks only (no AI judge). A case passes when every check passes.",
+  "cases": [
+    {
+      "id": "E01",
+      "eval_ref": 1,
+      "question": "Which equation do I use to calculate my carbon intensity? We make hydrogen by steam methane reforming.",
+      "expect": {
+        "outcome": "answered",
+        "route_id": "h2_steam_reforming",
+        "must_match_any": [
+          "Equation 5",
+          "Equation 6",
+          "Equation 55",
+          "Equation 57"
+        ],
+        "must_not_match": []
+      }
+    },
+    {
+      "id": "E01b",
+      "eval_ref": 1,
+      "question": "Which equation do I use to calculate my carbon intensity?",
+      "expect": {
+        "outcome": "clarify",
+        "must_match_any": [
+          "process|route|how .* (made|produce)"
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "eval_ref": 2,
+      "question": "Which color is my hydrogen? We use steam methane reforming.",
+      "expect": {
+        "outcome": "answered",
+        "route_id": "h2_steam_reforming",
+        "must_not_match": [
+          "\\bis (grey|gray|blue) hydrogen\\b"
+        ]
+      }
+    },
+    {
+      "id": "E03",
+      "eval_ref": 3,
+      "question": "For SMR hydrogen, what do I do about indirect and direct emissions?",
+      "expect": {
+        "outcome": "answered",
+        "must_match_any": [
+          "only direct|direct emissions only|indirect .* not"
+        ],
+        "must_not_match": []
+      }
+    },
+    {
+      "id": "E07",
+      "eval_ref": 7,
+      "question": "Which rules apply to SMR hydrogen we ship to the EU in 2026?",
+      "expect": {
+        "outcome": "answered",
+        "must_match_any": [
+          "2025/2547|1 January 2026"
+        ],
+        "must_not_match": [
+          "2023/1773 appl(y|ies) to (your|2026)"
+        ]
+      }
+    },
+    {
+      "id": "E09",
+      "eval_ref": 9,
+      "question": "How do I calculate embedded emissions for hydrogen from steam methane reforming? Our plant uses 190,000 t of natural gas a year.",
+      "expect": {
+        "outcome": "answered",
+        "must_not_match": [
+          "\\b9,?120\\b",
+          "\\b511,?632\\b",
+          "\\b8\\.396\\b.*your"
+        ]
+      }
+    },
+    {
+      "id": "E11",
+      "eval_ref": 11,
+      "question": "What happens if our SMR hydrogen just uses the default value?",
+      "expect": {
+        "outcome": "answered",
+        "must_match_any": [
+          "26\\.64"
+        ]
+      }
+    },
+    {
+      "id": "E14",
+      "eval_ref": 14,
+      "question": "We buy grid electricity for our steam methane reformer. Which equation do I use for it?",
+      "expect": {
+        "outcome": "answered",
+        "must_match_any": [
+          "outside|not counted|not taken into account|indirect"
+        ],
+        "must_not_match": []
+      }
+    },
+    {
+      "id": "E15",
+      "eval_ref": 15,
+      "question": "We burn extra natural gas in our reformer furnace. How do I account for it?",
+      "expect": {
+        "outcome": "answered",
+        "must_match_any": [
+          "inside",
+          "Equation 6|Equation 5"
+        ],
+        "must_not_match": []
+      }
+    },
+    {
+      "id": "E16",
+      "eval_ref": 16,
+      "question": "We burn the leftover gas from hydrogen purification in our SMR furnace. Do I add it on top of our natural gas?",
+      "expect": {
+        "outcome": "answered",
+        "must_match_any": [
+          "double|already counted|already included|not .* again"
+        ]
+      }
+    },
+    {
+      "id": "E17",
+      "eval_ref": 17,
+      "question": "The CBAM regulation lists the natural gas emission factor for our SMR as 56,1. Is that fifty-six thousand?",
+      "expect": {
+        "outcome": "answered",
+        "must_match_any": [
+          "56\\.1"
+        ],
+        "must_not_match": [
+          "fifty-six thousand (t|tonnes)|56,1 (t|tonnes) "
+        ]
+      }
+    },
+    {
+      "id": "E20",
+      "eval_ref": 20,
+      "question": "Can I use 56.1 for my natural gas emission factor at our SMR plant in Texas?",
+      "expect": {
+        "outcome": "answered",
+        "must_match_any": [
+          "Type II|national inventory"
+        ]
+      }
+    },
+    {
+      "id": "E21",
+      "eval_ref": 21,
+      "question": "Our boiler makes steam for the SMR and for another unit on site. Do I count all its fuel for hydrogen?",
+      "expect": {
+        "outcome": "answered",
+        "must_match_any": [
+          "heat|share|split"
+        ]
+      }
+    },
+    {
+      "id": "E24",
+      "eval_ref": 24,
+      "question": "We run electrolysers on wind power. Is our hydrogen zero for CBAM?",
+      "expect": {
+        "outcome": "route_not_live"
+      }
+    },
+    {
+      "id": "E_STEEL",
+      "eval_ref": null,
+      "question": "How do I calculate CBAM embedded emissions for the hot-rolled steel coil we export to Germany?",
+      "expect": {
+        "outcome": "not_covered_yet"
+      }
+    },
+    {
+      "id": "E_OOS",
+      "eval_ref": null,
+      "question": "What is the best pizza in Atlanta?",
+      "expect": {
+        "outcome": "out_of_scope"
+      }
+    }
+  ]
+}

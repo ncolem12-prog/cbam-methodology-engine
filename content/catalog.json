@@ -1,0 +1,13 @@
+{
+  "rules_version": "2025-2547-v1",
+  "law": "Commission Implementing Regulation (EU) 2025/2547 (OJ L, 22.12.2025)",
+  "applies_to": "Goods imported into the EU from 1 January 2026 (CBAM definitive period)",
+  "routes": [
+    { "id": "h2_steam_reforming", "good": "hydrogen", "label": "Hydrogen: steam reforming / partial oxidation", "section": "Annex I 3.6.2.1", "status": "live", "card": "card-01-hydrogen-steam-reforming.json" },
+    { "id": "h2_steam_cracking", "good": "hydrogen", "label": "Hydrogen: steam cracking", "section": "Annex I 3.6.2.2", "status": "in_review", "card": null },
+    { "id": "h2_water_electrolysis", "good": "hydrogen", "label": "Hydrogen: water electrolysis", "section": "Annex I 3.1 + 3.6.1", "status": "in_review", "card": null },
+    { "id": "h2_chlor_alkali", "good": "hydrogen", "label": "Hydrogen: chlor-alkali electrolysis", "section": "Annex I 3.1 + 3.6.1", "status": "not_in_v1", "card": null },
+    { "id": "nh3_haber_bosch_reforming", "good": "ammonia", "label": "Ammonia: Haber-Bosch with steam reforming of natural gas or biogas", "section": "Annex I 3.7.2.1", "status": "coming", "card": null },
+    { "id": "nh3_haber_bosch_gasification", "good": "ammonia", "label": "Ammonia: Haber-Bosch with gasification of coal or other fuels", "section": "Annex I 3.7.2.2", "status": "coming", "card": null }
+  ]
+}

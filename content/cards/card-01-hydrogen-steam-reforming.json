@@ -1,0 +1,572 @@
+{
+  "id": "card-01",
+  "version": "1.1.0",
+  "status": "approved",
+  "approved_by": "Nicole Myers",
+  "approved_on": "2026-12-13",
+  "route_id": "h2_steam_reforming",
+  "title": "Hydrogen: steam reforming and partial oxidation",
+  "sources": {
+    "act_art3": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Article 3(2)",
+      "page": 6,
+      "tier": 1
+    },
+    "act_3_1": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Annex I, point 3.1",
+      "page": 18,
+      "tier": 1
+    },
+    "act_3_6_1": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Annex I, point 3.6.1",
+      "page": 20,
+      "tier": 1
+    },
+    "act_3_6_2_1": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Annex I, point 3.6.2.1",
+      "page": 20,
+      "tier": 1
+    },
+    "act_b311": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Annex II, point B.3.1.1 (Equations 4 to 7)",
+      "page": 34,
+      "tier": 1
+    },
+    "act_b51": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Annex II, point B.5.1",
+      "page": 39,
+      "tier": 1
+    },
+    "act_b52": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Annex II, point B.5.2",
+      "page": 39,
+      "tier": 1
+    },
+    "act_b542": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Annex II, point B.5.4.2",
+      "page": 40,
+      "tier": 1
+    },
+    "act_g_t1": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Annex II, point G, Table 1 (natural gas row)",
+      "page": 62,
+      "tier": 1
+    },
+    "act_a2": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Annex III, point A.2 (order of attribution)",
+      "page": 65,
+      "tier": 1
+    },
+    "act_a22": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Annex III, point A.2.2 (Equation 44)",
+      "page": 66,
+      "tier": 1
+    },
+    "act_eq55": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Annex III (Equations 55 and 57)",
+      "page": 70,
+      "tier": 1
+    },
+    "cbam_annex2": {
+      "doc": "Reg (EU) 2023/956 (consolidated)",
+      "ref": "Annex II",
+      "page": null,
+      "tier": 1
+    },
+    "g3_p30": {
+      "doc": "CBAM Guidance No. 3",
+      "ref": "section 4.2.2.2, Equation 55 and footnote 16",
+      "page": 30,
+      "tier": 2
+    },
+    "g3_p31": {
+      "doc": "CBAM Guidance No. 3",
+      "ref": "definitions under Equation 55 (heat, waste gas)",
+      "page": 31,
+      "tier": 2
+    },
+    "g3_p46": {
+      "doc": "CBAM Guidance No. 3",
+      "ref": "units shared by several production processes",
+      "page": 46,
+      "tier": 2
+    },
+    "g3_p88": {
+      "doc": "CBAM Guidance No. 3",
+      "ref": "main meter and sub-meters, cases 1 to 4",
+      "page": 88,
+      "tier": 2
+    },
+    "g5b_p11": {
+      "doc": "CBAM Guidance No. 5b (hydrogen)",
+      "ref": "section 2.3.3.1",
+      "page": 11,
+      "tier": 2
+    },
+    "g5b_p18": {
+      "doc": "CBAM Guidance No. 5b (hydrogen)",
+      "ref": "section 4, worked example, Tables 4-1 and 4-2",
+      "page": 18,
+      "tier": 2
+    },
+    "eu_defaults": {
+      "doc": "Commission CBAM default values workbook, consolidated v2",
+      "ref": "United States, hydrogen",
+      "page": null,
+      "tier": 1
+    },
+    "act_recital1": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Recital (1)",
+      "page": 1,
+      "tier": 1
+    },
+    "act_b82": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Annex II, point B.8.2 (eligibility to deduct stored or used CO2)",
+      "page": 48,
+      "tier": 1
+    },
+    "g3_p34": {
+      "doc": "CBAM Guidance No. 3",
+      "ref": "section 4.2.2.3 (simple goods: precursor emissions are zero)",
+      "page": 34,
+      "tier": 2
+    },
+    "act_b41": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Annex II, point B.4.1 (continual or batch-wise metering)",
+      "page": null,
+      "tier": 1
+    },
+    "act_point_f": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Annex II, point F (activity level)",
+      "page": null,
+      "tier": 1
+    },
+    "act_point_d": {
+      "doc": "Reg (EU) 2025/2547",
+      "ref": "Annex II, point D (electricity)",
+      "page": null,
+      "tier": 1
+    }
+  },
+  "scope": [
+    {
+      "id": "good",
+      "text": "Good: hydrogen, CN code 2804 10 00.",
+      "src": [
+        "cbam_annex2"
+      ],
+      "confidence": "certain"
+    },
+    {
+      "id": "applies_to",
+      "text": "These rules apply to goods imported into the EU from 1 January 2026. For goods imported from 2023 to 2025 the transitional rules of Regulation (EU) 2023/1773 applied; they are not used for 2026 goods.",
+      "src": [
+        "act_recital1"
+      ],
+      "confidence": "certain"
+    },
+    {
+      "id": "scope_condition",
+      "text": "Only pure hydrogen, or mixtures of hydrogen with nitrogen usable in ammonia production, are covered. Synthesis gas or hydrogen used only inside refineries or organic chemical installations, and not used for CBAM goods, is not covered.",
+      "src": [
+        "act_3_6_1"
+      ],
+      "confidence": "certain"
+    },
+    {
+      "id": "emissions_that_count",
+      "text": "Only direct emissions count for hydrogen. Hydrogen is listed in Annex II of Regulation (EU) 2023/956, and the system boundaries cover indirect emissions only for goods not listed there. Indirect emissions from electricity are not taken into account for hydrogen.",
+      "src": [
+        "act_art3",
+        "cbam_annex2",
+        "g5b_p11"
+      ],
+      "confidence": "certain"
+    },
+    {
+      "id": "precursors",
+      "text": "There are no precursors for this production process, so hydrogen from this route is a simple good: no precursor emissions are added.",
+      "src": [
+        "g5b_p11",
+        "g3_p34"
+      ],
+      "confidence": "certain"
+    },
+    {
+      "id": "boundary_verbatim",
+      "text": "The law says direct emissions monitoring shall take into account: \"all processes directly or indirectly linked to hydrogen production and the separation of hydrogen and carbon monoxide, and flue gas cleaning;\" and \"all fuels used in the hydrogen production process irrespective of their energetic or non-energetic use, and fuels used for other combustion processes including for the purpose of producing hot water or steam.\"",
+      "src": [
+        "act_3_6_2_1"
+      ],
+      "confidence": "certain"
+    }
+  ],
+  "streams": [
+    {
+      "id": "natural_gas_fuel",
+      "name": "Natural gas burned as fuel (for example in the reformer furnace)",
+      "boundary": "inside",
+      "chain": "Equation 6 (energy AD_i = fuel quantity FQ_i times net calorific value NCV_i, in TJ), then Equation 5 (emissions = AD_i times emission factor EF_i times oxidation factor OF_i), then summed into the direct emissions of the process (Equation 4), then Equation 55, then divided by tonnes of hydrogen produced (Equation 57).",
+      "trap": "Equation 53 is for waste gas imported from another production process. Natural gas only appears there as a reference emission factor. Do not use Equation 53 for natural gas burned as fuel.",
+      "src": [
+        "act_3_6_2_1",
+        "act_b311",
+        "act_eq55"
+      ],
+      "confidence": "certain",
+      "evals": [
+        15
+      ]
+    },
+    {
+      "id": "natural_gas_feedstock",
+      "name": "Natural gas used as feedstock (the gas that becomes hydrogen)",
+      "boundary": "inside",
+      "chain": "Equation 6 (energy AD_i = fuel quantity FQ_i times net calorific value NCV_i, in TJ), then Equation 5 (emissions = AD_i times emission factor EF_i times oxidation factor OF_i), then summed into the direct emissions of the process (Equation 4), then Equation 55, then divided by tonnes of hydrogen produced (Equation 57). Guidance 5b treats natural gas as feedstock and fuel together as one source stream, with no need to distinguish combustion and process emissions. A mass balance (Equations 12 to 14) is the alternative method.",
+      "trap": "Leaving the feedstock out because only fuel burned for heat is mentioned. Output-based process emission methods are only for carbonates, so they do not apply here.",
+      "src": [
+        "act_3_6_2_1",
+        "g5b_p18"
+      ],
+      "confidence": "certain",
+      "evals": [
+        9
+      ]
+    },
+    {
+      "id": "purification_offgas",
+      "name": "Leftover gas from hydrogen purification, burned in the furnace",
+      "boundary": "inside, already counted",
+      "chain": "No separate chain. Its carbon came in with the natural gas feed, which is already counted. Waste gas produced and fully consumed within the same production process is part of the direct emissions with no correction term.",
+      "trap": "Counting it again on top of the natural gas double counts the same carbon.",
+      "src": [
+        "g3_p31",
+        "g5b_p18"
+      ],
+      "confidence": "certain",
+      "evals": [
+        16
+      ]
+    },
+    {
+      "id": "steam_boiler",
+      "name": "Boiler making steam or hot water",
+      "boundary": "inside",
+      "chain": "If the boiler serves only hydrogen production, its fuels go through Equation 6 and Equation 5 into the direct emissions, then Equation 55. If the boiler is shared with other production processes, it is split virtually: its emissions are attributed according to the heat each process consumes, and hydrogen's share enters Equation 55 as heat imported. For heat from a non-cogeneration boiler, the law's formula is Equation 44 (emission factor of the fuel mix times heat consumed divided by efficiency). Heat is attributed first, before waste gases and before any molar or functional-unit split.",
+      "trap": "Counting a boiler both ways, or giving hydrogen the whole emissions of a boiler that also serves other processes.",
+      "src": [
+        "act_3_6_2_1",
+        "g3_p46",
+        "act_a22",
+        "act_a2"
+      ],
+      "confidence": "likely",
+      "note": "That the hydrogen process carries only its heat share of a shared boiler is the reading that fits both the law and the guidance; no single sentence states it.",
+      "evals": [
+        21
+      ]
+    },
+    {
+      "id": "grid_electricity",
+      "name": "Purchased grid electricity",
+      "boundary": "outside",
+      "chain": "None. Electricity consumed is an indirect emission, and indirect emissions are not counted for hydrogen.",
+      "trap": "Equation 5 is for fuel the plant itself burns. The power station's combustion is not the buyer's direct emission. For ammonia, electricity would count, through Equation 56.",
+      "src": [
+        "act_art3",
+        "cbam_annex2",
+        "g5b_p11"
+      ],
+      "confidence": "certain",
+      "evals": [
+        3,
+        14
+      ]
+    },
+    {
+      "id": "heat_export",
+      "name": "Heat exported to other processes or a district heating network",
+      "boundary": "subtracted",
+      "chain": "Subtracted in Equation 55 as heat exported. If the fuel mix is unknown, use the standard emission factor of the most common fuel with a boiler efficiency of 90%; for natural gas that is 56.1 divided by 0.9.",
+      "trap": "Rounding the heat emission factor before multiplying. Carry the unrounded value and round only at the end.",
+      "src": [
+        "act_eq55",
+        "g3_p31",
+        "g5b_p18"
+      ],
+      "confidence": "certain",
+      "evals": [
+        18
+      ]
+    },
+    {
+      "id": "electricity_generated",
+      "name": "Electricity generated inside the process (for example a CHP unit)",
+      "boundary": "subtracted",
+      "chain": "Subtracted in Equation 55 as electricity produced. The detailed rules (Annex II point D) are not yet covered by this card.",
+      "trap": "Treating it like purchased electricity.",
+      "src": [
+        "act_eq55"
+      ],
+      "confidence": "certain",
+      "evals": []
+    },
+    {
+      "id": "captured_co2",
+      "name": "CO2 captured and transferred to geological storage",
+      "boundary": "may be deducted",
+      "chain": "May be deducted if the CO2 is transferred to an installation or network for long-term geological storage that monitors emissions under the CBAM rules. This card flags the rule only; details are not covered.",
+      "trap": "Deducting captured CO2 without the receiving installation's monitoring.",
+      "src": [
+        "act_b82",
+        "g5b_p18"
+      ],
+      "confidence": "certain",
+      "evals": []
+    }
+  ],
+  "chain": [
+    {
+      "step": 1,
+      "equation": "Equation 6",
+      "formula": "AD_i = FQ_i x NCV_i",
+      "text": "Energy of each fuel (AD, in TJ) = fuel quantity (FQ, in t or m3) times net calorific value (NCV, in TJ/t or TJ/m3). Watch the unit: values are often given in GJ, and 1 TJ = 1,000 GJ.",
+      "src": [
+        "act_b311"
+      ]
+    },
+    {
+      "step": 2,
+      "equation": "Equation 5",
+      "formula": "Em_i = AD_i x EF_i x OF_i",
+      "text": "Emissions of each fuel = energy times emission factor (EF, t CO2/TJ) times oxidation factor (OF). OF = 1 may always be used.",
+      "src": [
+        "act_b311"
+      ]
+    },
+    {
+      "step": 3,
+      "equation": "Equation 4",
+      "formula": "Em_Inst = sum of Em_calc,i + sum of Em_meas,j",
+      "text": "Direct emissions = the sum over all source streams (calculated) and emission sources (measured).",
+      "src": [
+        "act_b311"
+      ]
+    },
+    {
+      "step": 4,
+      "equation": "Equation 55",
+      "formula": "AttrEm_Dir = DirEm* + Em_H,imp - Em_H,exp + WG_corr,imp - WG_corr,exp - Em_el,prod",
+      "text": "Attributed direct emissions = direct emissions + heat imported - heat exported + waste gas imported (corrected) - waste gas exported (corrected) - electricity produced. If the result is negative, it is set to zero.",
+      "src": [
+        "act_eq55",
+        "g3_p30"
+      ]
+    },
+    {
+      "step": 5,
+      "equation": "Equation 57",
+      "formula": "SEE_g,dir = AttrEm_Dir / AL_g",
+      "text": "Specific direct embedded emissions = attributed direct emissions divided by tonnes of hydrogen produced (activity level). Round only at the end.",
+      "src": [
+        "act_eq55"
+      ]
+    }
+  ],
+  "data_to_monitor": [
+    {
+      "id": "fq",
+      "text": "Natural gas quantity, feedstock and fuel together (FQ).",
+      "unit": "t or m3",
+      "how": "Continual or batch-wise metering",
+      "src": [
+        "act_b311",
+        "act_b41"
+      ]
+    },
+    {
+      "id": "ncv_ef",
+      "text": "Net calorific value (NCV) and emission factor (EF) of the gas.",
+      "unit": "TJ/t or TJ/m3; t CO2/TJ",
+      "how": "Standard values (Type II before Type I, see caveats), proxy correlations, or laboratory analysis",
+      "src": [
+        "act_b51",
+        "act_b52"
+      ]
+    },
+    {
+      "id": "of",
+      "text": "Oxidation factor (OF).",
+      "unit": "dimensionless",
+      "how": "May be set to 1",
+      "src": [
+        "act_b311"
+      ]
+    },
+    {
+      "id": "meters",
+      "text": "Meter set-up for the gas: main meter and sub-meters per unit.",
+      "unit": "-",
+      "how": "If sub-meters do not add up to the main meter, the main meter usually wins and sub-meter readings are scaled by a reconciliation factor; a clearly higher-quality sub-meter can be used instead, with the others as corroborating data",
+      "src": [
+        "g3_p88"
+      ]
+    },
+    {
+      "id": "heat",
+      "text": "Heat imported or exported, if any.",
+      "unit": "TJ",
+      "how": "Measurement or proxy methods (Annex II point C, not yet covered by this card)",
+      "src": [
+        "act_eq55"
+      ]
+    },
+    {
+      "id": "waste_gas",
+      "text": "Waste gas imported from or exported to other production processes, if any.",
+      "unit": "m3 and net calorific value",
+      "how": "Equations 53 and 54",
+      "src": [
+        "g3_p31"
+      ]
+    },
+    {
+      "id": "electricity_produced",
+      "text": "Electricity produced inside the production process, if any (for example by a CHP unit).",
+      "unit": "MWh",
+      "how": "Annex II point D (not yet covered by this card)",
+      "src": [
+        "act_eq55",
+        "act_point_d"
+      ]
+    },
+    {
+      "id": "al",
+      "text": "Hydrogen produced (activity level), counting only pure hydrogen or hydrogen/nitrogen mixtures usable for ammonia.",
+      "unit": "t pure hydrogen",
+      "how": "Annex II point F",
+      "src": [
+        "act_3_6_1",
+        "act_point_f"
+      ]
+    },
+    {
+      "id": "not_needed",
+      "text": "Purchased electricity is not needed for CBAM for hydrogen, although operators may still monitor it for other reasons.",
+      "unit": "-",
+      "how": "-",
+      "src": [
+        "g5b_p11"
+      ]
+    }
+  ],
+  "caveats": [
+    {
+      "id": "type_order",
+      "text": "Type I standard values may be used only if no Type II standard value is available for the same parameter and fuel.",
+      "src": [
+        "act_b52"
+      ],
+      "confidence": "certain"
+    },
+    {
+      "id": "type_1",
+      "text": "Type I standard values: the factors in Annex II point G; factors in the latest IPCC guidelines; laboratory analyses up to five years old that are representative of the fuel.",
+      "src": [
+        "act_b52"
+      ],
+      "confidence": "certain"
+    },
+    {
+      "id": "type_2",
+      "text": "Type II standard values: factors the plant's country uses in its latest national inventory submission to the UNFCCC; values published by national research institutions, public authorities, standardisation bodies, or statistical offices; values guaranteed by the fuel supplier where the carbon content has a 95% confidence interval of no more than 1%; stoichiometric and literature values for a pure substance; laboratory analyses up to two years old.",
+      "src": [
+        "act_b52"
+      ],
+      "confidence": "certain"
+    },
+    {
+      "id": "point_g_ng",
+      "text": "Annex II point G gives natural gas an emission factor of 56.1 t CO2/TJ and a net calorific value of 48.0 TJ/Gg (the same as 48.0 GJ/t), with the source IPCC 2006 Guidelines. This is a Type I value.",
+      "src": [
+        "act_g_t1"
+      ],
+      "confidence": "certain"
+    },
+    {
+      "id": "us_plants",
+      "text": "A plant outside the EU, for example in the United States, should check its own country's national inventory factor for natural gas (a Type II value; for the US, the EPA Greenhouse Gas Inventory) before using the Annex II point G value, or use laboratory analysis. This card does not state the US value.",
+      "src": [
+        "act_b52"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "monitoring_plan",
+      "text": "Standard values used must be written into the monitoring plan and changed only with evidence that the new value is more representative.",
+      "src": [
+        "act_b52"
+      ],
+      "confidence": "certain"
+    },
+    {
+      "id": "lab_frequency",
+      "text": "If laboratory analysis is used, natural gas is analysed at least weekly (a recommendation in the law).",
+      "src": [
+        "act_b542"
+      ],
+      "confidence": "certain"
+    },
+    {
+      "id": "eu_number_format",
+      "text": "EU documents use decimal commas: 56,1 means 56.1.",
+      "src": [
+        "act_g_t1"
+      ],
+      "confidence": "certain"
+    },
+    {
+      "id": "us_default",
+      "text": "If actual values are not used, the default value applies. The Commission's default for hydrogen from the United States is 26.64 t CO2e per tonne (direct), from the default values workbook dated 6 August 2026. Default values can be updated by the Commission; check for a newer version.",
+      "src": [
+        "eu_defaults"
+      ],
+      "confidence": "certain",
+      "as_of": "December 2026"
+    }
+  ],
+  "not_covered": [
+    "Calculating a number for a real plant (this tool explains the method; it does no math)",
+    "Annex II point D (electricity produced), point B.8 (CO2 transfers), point C (heat measurement methods) in detail",
+    "Verification procedures (Regulation (EU) 2025/2546) in detail",
+    "RFNBO rules under the Renewable Energy Directive"
+  ],
+  "evals": [
+    1,
+    3,
+    9,
+    14,
+    15,
+    16,
+    17,
+    20,
+    21
+  ],
+  "as_of": "December 2026"
+}
