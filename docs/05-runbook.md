@@ -10,7 +10,7 @@ grep -rn "sk-ant-" --exclude-dir=node_modules --exclude-dir=.next . || echo "no 
 ```
 
 ## Pre-deploy checks
-- [ ] /privacy: replace TODO-CONTACT-EMAIL with the real contact address (TD-19)
+- [x] /privacy: contact address is hello@foundryaiops.com (TD-19, done 2026-12-14)
 - [ ] Vercel env: ANTHROPIC_API_KEY set; NEXT_PUBLIC_FORMSPREE_ID = xeakgrzz (form "CBAM Ready Feedback", project FOUNDRY AI)
 - [ ] Formspree: spam filtering on; notification email goes to you
 

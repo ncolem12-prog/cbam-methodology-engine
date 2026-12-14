@@ -22,4 +22,4 @@ Every shortcut taken to ship by 15 December 2026. Plan: pay these down after sub
 | TD-16 | Card 01 has unread sections it points to (Annex II B.4, C, D, F, B.8) and marks them "not yet covered" | Time | Questions there get "not covered" | L | Read and extend card 01 |
 | TD-17 | Market sizing not done: iron and steel likely the largest US CBAM exposure | Picked hydrogen/ammonia first | Building for a small market | M | After Dec 15 (my-todo); iron and steel next |
 | TD-18 | Feedback uses Formspree's form endpoint from the browser; no spam protection beyond Formspree's own; free-tier submission limits apply [limits not checked] | Nicole already has Formspree; no backend needed | Spam fills the inbox; real feedback dropped at the limit | M | Turn on Formspree spam filtering; check plan limits; move to our own store if volume grows |
-| TD-19 | Privacy page has a placeholder contact email (TODO-CONTACT-EMAIL) | Nicole to choose which address | Users cannot request deletion | H | Before deploy (runbook pre-deploy check) |
+| TD-19 | DONE 2026-12-14: privacy page contact is hello@foundryaiops.com (alias on Nicole's Google Workspace account) | - | - | - | - |

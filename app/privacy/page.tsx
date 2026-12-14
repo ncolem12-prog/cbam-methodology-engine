@@ -20,7 +20,7 @@ export default function Privacy() {
         Under each answer you can choose to send feedback. Only if you tick the consent box and press Send, we receive your
         question, the answer, the trace, your comment, and your email if you give one. These are stored by our form provider,
         Formspree, and read by NM Systems LLC to fix errors and decide what to build next. We do not sell them or use them for
-        marketing. To have your feedback deleted, email TODO-CONTACT-EMAIL and quote the trace ID.
+        marketing. To have your feedback deleted, email <a href="mailto:hello@foundryaiops.com">hello@foundryaiops.com</a> and quote the trace ID.
       </p>
       <h3>Opting out</h3>
       <p>Not sending feedback is opting out: without it, nothing you type is kept by this site.</p>
