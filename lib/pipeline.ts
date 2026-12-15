@@ -38,7 +38,7 @@ export async function ask(input: string): Promise<Trace> {
 
     if (classification.route_id === "other_cbam_good") {
       outcome = "not_covered_yet";
-      shown = "That is a CBAM good, but this tool does not cover it yet. Today it covers hydrogen and ammonia (see the route list above). If you need it, tell us with the feedback form below: it decides what we build next.";
+      shown = "That is a CBAM good, but this tool does not cover it yet. Today it covers hydrogen made by steam reforming; ammonia is coming (see the route list above). If you need it, tell us with the feedback form below: it decides what we build next.";
     } else if (classification.good === "ammonia" && !route) {
       // Decided in code (Nicole 2026-12-14): an ammonia question with no process named is not a clarify;
       // no ammonia route is live, so say so instead of asking which one.
