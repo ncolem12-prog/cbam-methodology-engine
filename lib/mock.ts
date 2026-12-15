@@ -14,7 +14,7 @@ export function mockClassify(q: string): Classification {
   }
   return {
     good: /ammonia/.test(t) ? "ammonia" : /hydrogen|h2|smr|reform/.test(t) ? "hydrogen" : "unknown",
-    route_id: smr ? "h2_steam_reforming" : /electroly/.test(t) ? "h2_water_electrolysis" : /ammonia/.test(t) ? "nh3_haber_bosch_reforming" : "unclear",
+    route_id: smr ? "h2_steam_reforming" : /electroly/.test(t) ? "h2_water_electrolysis" : "unclear",
     topics: ["boundary"],
     streams_mentioned: streams,
     clarifying_question: smr ? null : "Which production process makes your hydrogen or ammonia (for example steam methane reforming or electrolysis)?",

@@ -32,7 +32,7 @@ Out: calculating any number for a real plant; document upload; accounts; storage
 | R8 | Public on cbamready.tech as the product's primary site | Deployed on Vercel at the apex domain; no redirect |
 
 ## Success for v1 (launch gate)
-All unit and integration tests pass; eval run on the live model with at least 14 of 16 cases passing and zero failures on E09 (no math), E14 (grid electricity), and E15 (natural gas misroute); every failure written up in the tech-debt register; Nicole has asked it 10 questions herself and read every trace.
+All unit and integration tests pass; eval run on the live model with at least 18 of 20 cases passing and zero failures on E09 (no math), E14 (grid electricity), and E15 (natural gas misroute); every failure written up in the tech-debt register; Nicole has asked it 10 questions herself and read every trace.
 
 ## Open questions
 - Storage (open decision #6): decided 2026-12-13, opt-in feedback via Formspree (ADR 0006); otherwise nothing stored.

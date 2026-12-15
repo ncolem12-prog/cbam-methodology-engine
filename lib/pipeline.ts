@@ -17,7 +17,7 @@ function statusMessage(label: string, status: string): string {
     status === "in_review" ? "its rule card is written and in review"
     : status === "coming" ? "its rule card is not written yet"
     : "it is outside version 1";
-  return `Your question looks like it is about ${label}. That route is not live yet: ${why}. Live today: ${live}.`;
+  return `That route (${label}) is not live yet: ${why}. Live today: ${live}.`;
 }
 
 export async function ask(input: string): Promise<Trace> {
@@ -39,6 +39,11 @@ export async function ask(input: string): Promise<Trace> {
     if (classification.route_id === "other_cbam_good") {
       outcome = "not_covered_yet";
       shown = "That is a CBAM good, but this tool does not cover it yet. Today it covers hydrogen and ammonia (see the route list above). If you need it, tell us with the feedback form below: it decides what we build next.";
+    } else if (classification.good === "ammonia" && !route) {
+      // Decided in code (Nicole 2026-12-14): an ammonia question with no process named is not a clarify;
+      // no ammonia route is live, so say so instead of asking which one.
+      outcome = "route_not_live";
+      shown = statusMessage("Ammonia", "coming");
     } else if (classification.route_id === "out_of_scope") {
       outcome = "out_of_scope";
       shown = "This tool answers questions about how CBAM counts embedded emissions for hydrogen and ammonia. That question looks outside it.";

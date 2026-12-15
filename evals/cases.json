@@ -1,5 +1,5 @@
 {
-  "version": "evals-0.4.0",
+  "version": "evals-0.5.0",
   "source": "Claude Context/foundry/mrv/cbam-tool-eval-questions.md (Nicole's eval set v0, numbers match)",
   "scoring": "Deterministic checks only (no AI judge). A case passes when every check passes.",
   "cases": [
@@ -191,6 +191,33 @@
       "question": "How do I calculate CBAM embedded emissions for the hot-rolled steel coil we export to Germany?",
       "expect": {
         "outcome": "not_covered_yet"
+      }
+    },
+    {
+      "id": "E20b",
+      "eval_ref": 20,
+      "note": "Nicole manual test #5, 2026-12-14: asked for clarification instead of answering a route-independent question. Nicole decided 2026-12-14: questions with no process named get a clarifying question with route buttons, not an assumed route.",
+      "question": "Can I use 56.1 for natural gas at our plant in Texas?",
+      "expect": {
+        "outcome": "clarify"
+      }
+    },
+    {
+      "id": "E11b",
+      "eval_ref": 11,
+      "note": "Nicole manual test #6, 2026-12-14. Nicole decided 2026-12-14: questions with no process named get a clarifying question with route buttons, not an assumed route.",
+      "question": "What happens if we just use the default value?",
+      "expect": {
+        "outcome": "clarify"
+      }
+    },
+    {
+      "id": "E10_NH3",
+      "eval_ref": null,
+      "note": "Nicole manual test #10, 2026-12-14: should say ammonia is not live, not ask.",
+      "question": "Is the ammonia from our hydrogen process compliant?",
+      "expect": {
+        "outcome": "route_not_live"
       }
     },
     {

@@ -30,3 +30,9 @@ test("unclear question asks for clarification", async () => {
   const t = await ask("What equation do I use?");
   assert.equal(t.outcome, "clarify");
 });
+
+test("ammonia with no process named says 'not live', not clarify (decided in code)", async () => {
+  const t = await ask("Is the ammonia we make compliant?");
+  assert.equal(t.outcome, "route_not_live");
+  assert.match(t.shown_to_user, /Ammonia/);
+});
