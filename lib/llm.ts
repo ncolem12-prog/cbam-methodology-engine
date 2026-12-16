@@ -18,7 +18,7 @@ const routeIds = [...catalog.routes.map((r) => r.id), "unclear", "other_cbam_goo
 // Forced tool_choice ("tool"/"any") is NOT used: the production model rejects it (400, found 2026-12-14, TD-10).
 // Either way the output is validated with zod by the caller; anything else fails closed.
 async function structured(system: string, user: string, name: string, schema: Record<string, unknown>): Promise<unknown> {
-  const base = { model: MODEL, max_tokens: 1500, system, messages: [{ role: "user" as const, content: user }] };
+  const base = { model: MODEL, max_tokens: 4000, system, messages: [{ role: "user" as const, content: user }] };
   try {
     const msg = await client().messages.create({
       ...base,
